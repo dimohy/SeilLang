@@ -1,0 +1,47 @@
+﻿// Seil 언어 - 산술 연산 예제
+
+print("=== 산술 연산 예제 ===")
+
+let a = 15
+let b = 4
+
+print("a = " + a)
+print("b = " + b)
+
+// 기본 산술 연산
+let sum = a + b
+let diff = a - b
+let product = a * b
+let quotient = a / b
+let remainder = a % b
+
+print("덧셈: " + a + " + " + b + " = " + sum)
+print("뺄셈: " + a + " - " + b + " = " + diff)
+print("곱셈: " + a + " * " + b + " = " + product)
+print("나눗셈: " + a + " / " + b + " = " + quotient)
+print("나머지: " + a + " % " + b + " = " + remainder)
+
+// 실수 연산
+let x = 10.5
+let y = 3.2
+
+let floatSum = x + y
+let floatProduct = x * y
+
+print("실수 덧셈: " + x + " + " + y + " = " + floatSum)
+print("실수 곱셈: " + x + " * " + y + " = " + floatProduct)
+
+// 단항 연산
+let positive = 42
+let negative = -positive
+
+print("양수: " + positive)
+print("음수: " + negative)
+
+// 복합 연산
+let complex = (a + b) * (a - b)
+print("복합 연산: (" + a + " + " + b + ") * (" + a + " - " + b + ") = " + complex)
+
+// 연산 우선순위
+let priority = a + b * 2
+print("연산 우선순위: " + a + " + " + b + " * 2 = " + priority)

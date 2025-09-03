@@ -1,0 +1,74 @@
+﻿// Seil 언어 - 기본 반복문 예제
+
+print("=== 기본 반복문 예제 ===")
+
+// for 루프 (범위)
+print("1부터 5까지:")
+for i in 1..6 {
+    print("숫자: " + i)
+}
+
+// 다른 범위의 for 루프
+print("\n10부터 15까지:")
+for num in 10..16 {
+    print("값: " + num)
+}
+
+// while 루프
+print("\nwhile 루프 (1부터 5까지):")
+let counter = 1
+while counter <= 5 {
+    print("카운터: " + counter)
+    counter = counter + 1
+}
+
+// while 루프로 팩토리얼 계산
+func factorial(n: int) -> int {
+    let result = 1
+    let i = 1
+    while i <= n {
+        result = result * i
+        i = i + 1
+    }
+    return result
+}
+
+print("\n팩토리얼 계산:")
+print("5! = " + factorial(5))
+print("7! = " + factorial(7))
+
+// while 루프로 피보나치 수열
+print("\n피보나치 수열 (처음 10개):")
+let a = 0
+let b = 1
+let count = 0
+
+print("피보나치: " + a)
+print("피보나치: " + b)
+
+while count < 8 {
+    let next = a + b
+    print("피보나치: " + next)
+    a = b
+    b = next
+    count = count + 1
+}
+
+// 중첩 반복문
+print("\n구구단 (2단, 3단):")
+for table in 2..4 {
+    print(table + "단:")
+    for num in 1..10 {
+        let result = table * num
+        print(table + " x " + num + " = " + result)
+    }
+    print("")
+}
+
+// 조건이 있는 반복문
+print("짝수만 출력 (1부터 10까지):")
+for i in 1..11 {
+    if i % 2 == 0 {
+        print("짝수: " + i)
+    }
+}

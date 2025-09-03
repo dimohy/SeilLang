@@ -1,0 +1,230 @@
+﻿// Seil 언어 - 데이터 분석 예제
+
+print("=== 데이터 분석 예제 ===")
+
+// 학생 성적 데이터
+let students = [
+    {"name": "김철수", "math": 85, "english": 92, "science": 78},
+    {"name": "이영희", "math": 95, "english": 88, "science": 96},
+    {"name": "박민수", "math": 76, "english": 84, "science": 82},
+    {"name": "최지영", "math": 88, "english": 95, "science": 89},
+    {"name": "장동건", "math": 92, "english": 79, "science": 91},
+    {"name": "김미영", "math": 83, "english": 87, "science": 85}
+]
+
+// 기본 통계 함수들
+func calculateAverage(scores: array) -> float {
+    let total = 0
+    for score in scores {
+        total = total + score
+    }
+    return total / len(scores)
+}
+
+func findMaximum(scores: array) -> int {
+    let max = scores[0]
+    for score in scores {
+        if score > max {
+            max = score
+        }
+    }
+    return max
+}
+
+func findMinimum(scores: array) -> int {
+    let min = scores[0]
+    for score in scores {
+        if score < min {
+            min = score
+        }
+    }
+    return min
+}
+
+func countPassingGrades(scores: array, passingScore: int) -> int {
+    let count = 0
+    for score in scores {
+        if score >= passingScore {
+            count = count + 1
+        }
+    }
+    return count
+}
+
+// 과목별 점수 추출
+func extractSubjectScores(students: array, subject: string) -> array {
+    let scores = array()
+    for student in students {
+        push(scores, student[subject])
+    }
+    return scores
+}
+
+// 과목별 분석
+print("=== 과목별 성적 분석 ===")
+
+let subjects = ["math", "english", "science"]
+let subjectNames = ["수학", "영어", "과학"]
+
+for i in range(len(subjects)) {
+    let subject = subjects[i]
+    let subjectName = subjectNames[i]
+    let scores = extractSubjectScores(students, subject)
+    
+    print("\n" + subjectName + " 성적 분석:")
+    print("평균: " + calculateAverage(scores))
+    print("최고점: " + findMaximum(scores))
+    print("최저점: " + findMinimum(scores))
+    print("80점 이상: " + countPassingGrades(scores, 80) + "명")
+    print("60점 이상: " + countPassingGrades(scores, 60) + "명")
+}
+
+// 학생별 분석
+print("\n=== 학생별 성적 분석 ===")
+
+func calculateStudentAverage(student: dict) -> float {
+    let total = student["math"] + student["english"] + student["science"]
+    return total / 3
+}
+
+func getGrade(average: float) -> string {
+    if average >= 90 {
+        return "A"
+    } else if average >= 80 {
+        return "B"
+    } else if average >= 70 {
+        return "C"
+    } else if average >= 60 {
+        return "D"
+    } else {
+        return "F"
+    }
+}
+
+for student in students {
+    let avg = calculateStudentAverage(student)
+    let grade = getGrade(avg)
+    print(student["name"] + ": 평균 " + avg + " (등급: " + grade + ")")
+}
+
+// 전체 클래스 통계
+print("\n=== 전체 클래스 통계 ===")
+
+let allMathScores = extractSubjectScores(students, "math")
+let allEnglishScores = extractSubjectScores(students, "english")
+let allScienceScores = extractSubjectScores(students, "science")
+
+let overallAverage = (
+    calculateAverage(allMathScores) + 
+    calculateAverage(allEnglishScores) + 
+    calculateAverage(allScienceScores)
+) / 3
+
+print("전체 평균: " + overallAverage)
+
+// 성적 순위 (간단한 정렬 구현)
+print("\n=== 성적 순위 (평균 기준) ===")
+
+let studentAverages = array()
+for student in students {
+    let avg = calculateStudentAverage(student)
+    let record = {
+        "name": student["name"],
+        "average": avg
+    }
+    push(studentAverages, record)
+}
+
+// 간단한 버블 정렬
+for i in range(len(studentAverages)) {
+    for j in range(len(studentAverages) - 1) {
+        if studentAverages[j]["average"] < studentAverages[j + 1]["average"] {
+            // 위치 교환
+            let temp = studentAverages[j]
+            studentAverages[j] = studentAverages[j + 1]
+            studentAverages[j + 1] = temp
+        }
+    }
+}
+
+for i in range(len(studentAverages)) {
+    let rank = i + 1
+    let student = studentAverages[i]
+    print(rank + "등: " + student["name"] + " (평균: " + student["average"] + ")")
+}
+
+// 과목별 최우수 학생
+print("\n=== 과목별 최우수 학생 ===")
+
+func findTopStudent(students: array, subject: string) -> dict {
+    let topStudent = students[0]
+    let topScore = students[0][subject]
+    
+    for student in students {
+        if student[subject] > topScore {
+            topScore = student[subject]
+            topStudent = student
+        }
+    }
+    
+    return topStudent
+}
+
+for i in range(len(subjects)) {
+    let subject = subjects[i]
+    let subjectName = subjectNames[i]
+    let topStudent = findTopStudent(students, subject)
+    
+    print(subjectName + " 최우수: " + topStudent["name"] + " (" + topStudent[subject] + "점)")
+}
+
+// 분석 리포트 생성
+print("\n=== 분석 리포트 ===")
+
+let report = {
+    "totalStudents": len(students),
+    "overallAverage": overallAverage,
+    "topPerformer": studentAverages[0]["name"],
+    "averageBySubject": {
+        "math": calculateAverage(allMathScores),
+        "english": calculateAverage(allEnglishScores),
+        "science": calculateAverage(allScienceScores)
+    }
+}
+
+print("총 학생 수: " + report["totalStudents"] + "명")
+print("전체 평균: " + report["overallAverage"])
+print("최우수 학생: " + report["topPerformer"])
+
+print("\n과목별 평균:")
+print("수학: " + report["averageBySubject"]["math"])
+print("영어: " + report["averageBySubject"]["english"])
+print("과학: " + report["averageBySubject"]["science"])
+
+// 성적 분포 분석
+print("\n=== 성적 분포 분석 ===")
+
+func analyzeGradeDistribution(students: array) -> dict {
+    let distribution = {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "F": 0
+    }
+    
+    for student in students {
+        let avg = calculateStudentAverage(student)
+        let grade = getGrade(avg)
+        distribution[grade] = distribution[grade] + 1
+    }
+    
+    return distribution
+}
+
+let gradeDistribution = analyzeGradeDistribution(students)
+
+print("등급별 학생 수:")
+for pair in gradeDistribution {
+    print(pair[0] + " 등급: " + pair[1] + "명")
+}

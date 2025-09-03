@@ -1,0 +1,146 @@
+﻿// Seil 언어 - 계산기 애플리케이션 예제
+
+print("=== 간단한 계산기 애플리케이션 ===")
+
+func showMenu() -> void {
+    print("\n=== 계산기 메뉴 ===")
+    print("1. 덧셈")
+    print("2. 뺄셈") 
+    print("3. 곱셈")
+    print("4. 나눗셈")
+    print("5. 나머지")
+    print("6. 거듭제곱")
+    print("7. 종료")
+}
+
+func add(a: float, b: float) -> float {
+    return a + b
+}
+
+func subtract(a: float, b: float) -> float {
+    return a - b
+}
+
+func multiply(a: float, b: float) -> float {
+    return a * b
+}
+
+func divide(a: float, b: float) -> string {
+    if b == 0 {
+        return "오류: 0으로 나눌 수 없습니다"
+    } else {
+        return "" + (a / b)
+    }
+}
+
+func modulo(a: int, b: int) -> string {
+    if b == 0 {
+        return "오류: 0으로 나눌 수 없습니다"
+    } else {
+        return "" + (a % b)
+    }
+}
+
+func power(base: float, exponent: int) -> float {
+    let result = 1.0
+    let counter = 0
+    while counter < exponent {
+        result = result * base
+        counter = counter + 1
+    }
+    return result
+}
+
+func calculateWithPattern(operation: string, a: float, b: float) -> string {
+    match operation {
+        "add" -> "결과: " + (a + b)
+        "sub" -> "결과: " + (a - b)
+        "mul" -> "결과: " + (a * b)
+        "div" -> if b != 0 { "결과: " + (a / b) } else { "오류: 0으로 나눌 수 없습니다" }
+        _ -> "지원하지 않는 연산입니다"
+    }
+}
+
+// 계산 기록을 저장할 배열
+let history = array()
+
+func addToHistory(operation: string, a: float, b: float, result: string) -> void {
+    let record = operation + ": " + a + " " + operation + " " + b + " = " + result
+    push(history, record)
+}
+
+func showHistory() -> void {
+    print("\n=== 계산 기록 ===")
+    if len(history) == 0 {
+        print("계산 기록이 없습니다.")
+    } else {
+        for i in range(len(history)) {
+            print((i + 1) + ". " + history[i])
+        }
+    }
+}
+
+// 메인 계산기 로직
+print("계산기 프로그램을 시작합니다!")
+
+let running = true
+while running {
+    showMenu()
+    
+    let choice = input_int("선택하세요 (1-7): ")
+    
+    match choice {
+        1 -> {
+            let a = input_float("첫 번째 숫자: ")
+            let b = input_float("두 번째 숫자: ")
+            let result = add(a, b)
+            print("결과: " + a + " + " + b + " = " + result)
+            addToHistory("덧셈", a, b, "" + result)
+        }
+        2 -> {
+            let a = input_float("첫 번째 숫자: ")
+            let b = input_float("두 번째 숫자: ")
+            let result = subtract(a, b)
+            print("결과: " + a + " - " + b + " = " + result)
+            addToHistory("뺄셈", a, b, "" + result)
+        }
+        3 -> {
+            let a = input_float("첫 번째 숫자: ")
+            let b = input_float("두 번째 숫자: ")
+            let result = multiply(a, b)
+            print("결과: " + a + " * " + b + " = " + result)
+            addToHistory("곱셈", a, b, "" + result)
+        }
+        4 -> {
+            let a = input_float("첫 번째 숫자: ")
+            let b = input_float("두 번째 숫자: ")
+            let result = divide(a, b)
+            print("결과: " + a + " / " + b + " = " + result)
+            addToHistory("나눗셈", a, b, result)
+        }
+        5 -> {
+            let a = input_int("첫 번째 정수: ")
+            let b = input_int("두 번째 정수: ")
+            let result = modulo(a, b)
+            print("결과: " + a + " % " + b + " = " + result)
+            addToHistory("나머지", a, b, result)
+        }
+        6 -> {
+            let base = input_float("밑: ")
+            let exponent = input_int("지수: ")
+            let result = power(base, exponent)
+            print("결과: " + base + "^" + exponent + " = " + result)
+            addToHistory("거듭제곱", base, exponent, "" + result)
+        }
+        7 -> {
+            print("계산기를 종료합니다.")
+            showHistory()
+            running = false
+        }
+        _ -> {
+            print("잘못된 선택입니다. 1-7 사이의 숫자를 입력하세요.")
+        }
+    }
+}
+
+print("프로그램이 종료되었습니다.")

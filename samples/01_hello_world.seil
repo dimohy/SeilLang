@@ -1,0 +1,20 @@
+﻿// Seil 언어 - Hello World 예제
+
+print("안녕하세요, Seil 월드!")
+
+// 기본 함수 정의와 호출
+func greet(name: string) -> string {
+    return "Hello, " + name + "!"
+}
+
+print(greet("Seil"))
+
+// 기본 변수 사용
+let message = "환영합니다!"
+print(message)
+
+// 간단한 산술 연산
+let x = 10
+let y = 20
+let sum = x + y
+print("10 + 20 = " + sum)

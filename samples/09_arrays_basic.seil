@@ -1,0 +1,73 @@
+﻿// Seil 언어 - 기본 배열 예제
+
+print("=== 기본 배열 예제 ===")
+
+// 배열 생성과 초기화
+let numbers = [1, 2, 3, 4, 5]
+print("숫자 배열: " + numbers)
+
+let fruits = ["사과", "바나나", "포도"]
+print("과일 배열: " + fruits)
+
+// 배열 요소 접근
+print("\n배열 요소 접근:")
+print("첫 번째 숫자: " + numbers[0])
+print("두 번째 과일: " + fruits[1])
+print("마지막 숫자: " + numbers[4])
+
+// 배열 길이
+print("\n배열 길이:")
+print("숫자 배열 길이: " + len(numbers))
+print("과일 배열 길이: " + len(fruits))
+
+// 배열 요소 수정
+numbers[2] = 10
+print("\n수정된 배열: " + numbers)
+
+// 배열에 요소 추가
+push(fruits, "오렌지")
+print("요소 추가 후: " + fruits)
+
+// 배열에서 요소 제거
+let removed = pop(fruits)
+print("제거된 요소: " + removed)
+print("제거 후 배열: " + fruits)
+
+// 다중 타입 배열 (Seil의 특별한 기능)
+let mixedArray = [1, "hello", true, 3.14]
+print("\n다중 타입 배열: " + mixedArray)
+print("첫 번째 요소 (숫자): " + mixedArray[0])
+print("두 번째 요소 (문자열): " + mixedArray[1])
+print("세 번째 요소 (불린): " + mixedArray[2])
+print("네 번째 요소 (실수): " + mixedArray[3])
+
+// for-in으로 배열 순회
+print("\n배열 순회:")
+for fruit in fruits {
+    print("과일: " + fruit)
+}
+
+print("\n숫자 배열 순회:")
+for num in numbers {
+    print("숫자: " + num)
+}
+
+// 배열과 함수
+func sumArray(arr: array) -> int {
+    let total = 0
+    for num in arr {
+        total = total + num
+    }
+    return total
+}
+
+let sum = sumArray(numbers)
+print("\n배열 합계: " + sum)
+
+// 빈 배열 생성
+let emptyArray = array()
+print("\n빈 배열 길이: " + len(emptyArray))
+
+push(emptyArray, "첫 번째")
+push(emptyArray, "두 번째")
+print("요소 추가 후: " + emptyArray)

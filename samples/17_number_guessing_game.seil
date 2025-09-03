@@ -1,0 +1,163 @@
+﻿// Seil 언어 - 숫자 맞추기 게임 예제
+
+print("=== 숫자 맞추기 게임 ===")
+print("1부터 100 사이의 숫자를 맞춰보세요!")
+
+// 간단한 난수 생성 (실제로는 시드 기반)
+func generateRandomNumber() -> int {
+    // 실제 구현에서는 더 복잡한 난수 생성을 사용
+    // 여기서는 시연을 위해 고정된 값 사용
+    return 42  // 실제로는 1-100 사이의 랜덤 값
+}
+
+func playGame() -> void {
+    let targetNumber = generateRandomNumber()
+    let attempts = 0
+    let maxAttempts = 10
+    let gameWon = false
+    
+    print("게임 시작! " + maxAttempts + "번의 기회가 있습니다.")
+    
+    while attempts < maxAttempts and not gameWon {
+        attempts = attempts + 1
+        print("\n시도 " + attempts + "/" + maxAttempts)
+        
+        let guess = input_int("숫자를 입력하세요 (1-100): ")
+        
+        // 입력 범위 검증
+        if guess < 1 or guess > 100 {
+            print("1부터 100 사이의 숫자를 입력해주세요!")
+            attempts = attempts - 1  // 잘못된 입력은 횟수에서 제외
+        } else {
+            // 정답 확인
+            if guess == targetNumber {
+                print("🎉 정답입니다! 축하합니다!")
+                print("시도 횟수: " + attempts + "번")
+                gameWon = true
+            } else if guess < targetNumber {
+                let difference = targetNumber - guess
+                if difference <= 5 {
+                    print("🔥 아주 가까워요! 더 큰 숫자입니다.")
+                } else if difference <= 15 {
+                    print("⬆️ 조금 더 큰 숫자입니다.")
+                } else {
+                    print("📈 훨씬 더 큰 숫자입니다.")
+                }
+            } else {
+                let difference = guess - targetNumber
+                if difference <= 5 {
+                    print("🔥 아주 가까워요! 더 작은 숫자입니다.")
+                } else if difference <= 15 {
+                    print("⬇️ 조금 더 작은 숫자입니다.")
+                } else {
+                    print("📉 훨씬 더 작은 숫자입니다.")
+                }
+            }
+            
+            // 남은 기회 표시
+            if not gameWon and attempts < maxAttempts {
+                let remaining = maxAttempts - attempts
+                print("남은 기회: " + remaining + "번")
+            }
+        }
+    }
+    
+    // 게임 종료 처리
+    if not gameWon {
+        print("\n😢 게임 오버! 정답은 " + targetNumber + "이었습니다.")
+    }
+}
+
+func showGameStats(games: array) -> void {
+    print("\n=== 게임 통계 ===")
+    
+    if len(games) == 0 {
+        print("플레이한 게임이 없습니다.")
+        return
+    }
+    
+    let totalGames = len(games)
+    let wonGames = 0
+    let totalAttempts = 0
+    
+    for game in games {
+        if game["won"] {
+            wonGames = wonGames + 1
+        }
+        totalAttempts = totalAttempts + game["attempts"]
+    }
+    
+    let winRate = (wonGames * 100) / totalGames
+    let avgAttempts = totalAttempts / totalGames
+    
+    print("총 게임 수: " + totalGames)
+    print("승리한 게임: " + wonGames)
+    print("승률: " + winRate + "%")
+    print("평균 시도 횟수: " + avgAttempts)
+}
+
+// 게임 기록 저장
+let gameHistory = array()
+
+func recordGame(won: bool, attempts: int) -> void {
+    let gameRecord = {
+        "won": won,
+        "attempts": attempts
+    }
+    push(gameHistory, gameRecord)
+}
+
+// 난이도별 게임
+func playWithDifficulty() -> void {
+    let difficulties = ["쉬움 (1-50, 15회)", "보통 (1-100, 10회)", "어려움 (1-200, 8회)"]
+    let difficulty = input_choice(difficulties, "난이도를 선택하세요:")
+    
+    let maxNumber = 100
+    let maxAttempts = 10
+    
+    match difficulty {
+        "쉬움 (1-50, 15회)" -> {
+            maxNumber = 50
+            maxAttempts = 15
+        }
+        "어려움 (1-200, 8회)" -> {
+            maxNumber = 200
+            maxAttempts = 8
+        }
+        _ -> {
+            // 보통 난이도는 기본값 사용
+        }
+    }
+    
+    print("선택한 난이도: " + difficulty)
+    print("1부터 " + maxNumber + " 사이의 숫자를 " + maxAttempts + "번 안에 맞춰보세요!")
+}
+
+// 메인 게임 루프
+let playAgain = true
+
+while playAgain {
+    print("\n" + "=".repeat(50))
+    
+    let gameMode = input_choice(["기본 게임", "난이도 선택", "통계 보기", "종료"], "모드를 선택하세요:")
+    
+    match gameMode {
+        "기본 게임" -> {
+            playGame()
+            // 실제 게임 결과에 따라 기록 (시연용으로 임의 값)
+            recordGame(true, 6)  // 예시: 승리, 6번 시도
+        }
+        "난이도 선택" -> {
+            playWithDifficulty()
+        }
+        "통계 보기" -> {
+            showGameStats(gameHistory)
+        }
+        "종료" -> {
+            print("게임을 종료합니다. 감사합니다!")
+            playAgain = false
+        }
+    }
+}
+
+print("프로그램이 종료되었습니다.")

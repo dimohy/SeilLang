@@ -1,0 +1,86 @@
+﻿// Seil 언어 - 사용자 입력 예제
+
+print("=== 사용자 입력 예제 ===")
+
+// 기본 문자열 입력
+let name = input("이름을 입력하세요: ")
+print("안녕하세요, " + name + "님!")
+
+// 타입별 입력 (자동 검증)
+let age = input_int("나이를 입력하세요: ")
+print("입력된 나이: " + age + "세")
+
+let height = input_float("키를 입력하세요 (cm): ")
+print("입력된 키: " + height + "cm")
+
+let agree = input_bool("동의하시나요? (y/n): ")
+print("동의 여부: " + agree)
+
+// 선택지 입력
+let colors = ["빨강", "파랑", "초록", "노랑", "보라"]
+let favoriteColor = input_choice(colors, "좋아하는 색깔을 선택하세요:")
+print("선택한 색깔: " + favoriteColor)
+
+let languages = ["한국어", "영어", "일본어", "중국어", "스페인어"]
+let language = input_choice(languages, "사용할 언어를 선택하세요:")
+print("선택한 언어: " + language)
+
+// 비밀번호 입력 (마스킹)
+let password = input_password("비밀번호를 입력하세요: ")
+print("비밀번호가 설정되었습니다. (길이: " + len(password) + ")")
+
+// 여러 줄 입력
+print("자기소개를 여러 줄로 입력하세요 (END를 입력하면 종료):")
+let introduction = input_multiline("자기소개: ", "END")
+print("입력된 자기소개:")
+print(introduction)
+
+// 문자열 파싱
+print("\n=== 문자열 파싱 예제 ===")
+
+let numberString = "123"
+let parsedNumber = parse_int(numberString)
+print("문자열 '" + numberString + "'을 정수로: " + parsedNumber)
+
+let floatString = "3.14159"
+let parsedFloat = parse_float(floatString)
+print("문자열 '" + floatString + "'을 실수로: " + parsedFloat)
+
+let boolString = "true"
+let parsedBool = parse_bool(boolString)
+print("문자열 '" + boolString + "'을 불린으로: " + parsedBool)
+
+// 사용자 정보 수집 예제
+print("\n=== 사용자 정보 수집 ===")
+
+let userInfo = dict()
+userInfo["name"] = input("이름: ")
+userInfo["age"] = input_int("나이: ")
+userInfo["email"] = input("이메일: ")
+
+let hobbies = ["독서", "영화감상", "운동", "게임", "요리", "여행"]
+userInfo["hobby"] = input_choice(hobbies, "취미:")
+
+let hasExperience = input_bool("프로그래밍 경험이 있나요? (y/n): ")
+userInfo["experience"] = hasExperience
+
+print("\n=== 수집된 정보 ===")
+for pair in userInfo {
+    print(pair[0] + ": " + pair[1])
+}
+
+// 간단한 설문조사
+print("\n=== 간단한 설문조사 ===")
+
+let satisfaction = input_int("서비스 만족도를 1-10점으로 평가해주세요: ")
+let recommendation = input_bool("다른 사람에게 추천하시겠나요? (y/n): ")
+
+let feedback = if satisfaction >= 8 and recommendation { 
+    "매우 만족하셨군요! 감사합니다." 
+} else if satisfaction >= 6 { 
+    "만족하셨군요. 더 노력하겠습니다." 
+} else { 
+    "아쉽네요. 개선하도록 노력하겠습니다." 
+}
+
+print("피드백: " + feedback)

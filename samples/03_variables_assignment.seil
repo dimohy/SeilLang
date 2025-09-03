@@ -1,0 +1,44 @@
+﻿// Seil 언어 - 변수 선언과 할당 예제
+
+print("=== 변수 선언과 할당 예제 ===")
+
+// 변수 선언 (let으로 선언)
+let count = 10
+print("초기 카운트: " + count)
+
+// 변수 할당 (선언 후 값 변경)
+count = 20
+print("변경된 카운트: " + count)
+
+// 다양한 타입의 변수 할당
+let message = "첫 번째 메시지"
+print("초기 메시지: " + message)
+
+message = "두 번째 메시지"
+print("변경된 메시지: " + message)
+
+// 산술 연산과 할당
+let number = 5
+print("초기 숫자: " + number)
+
+number = number + 10
+print("10을 더한 후: " + number)
+
+number = number * 2
+print("2를 곱한 후: " + number)
+
+// 불린 값 할당
+let status = true
+print("초기 상태: " + status)
+
+status = false
+print("변경된 상태: " + status)
+
+// 계산 결과를 변수에 할당
+let a = 15
+let b = 7
+let result = a + b
+print("계산 결과: " + a + " + " + b + " = " + result)
+
+result = a * b
+print("곱셈 결과: " + a + " * " + b + " = " + result)

@@ -1,0 +1,25 @@
+﻿=== Seil 샘플 호환성 보고서 (1-20번) ===
+테스트 날짜: 2025-08-30 12:31:32
+
+01_hello_world: ✅ 지원됨 - 정상 실행
+02_basic_types: ✅ 지원됨 - 정상 실행
+03_variables_assignment: ✅ 지원됨 - 정상 실행
+04_arithmetic_operations: ✅ 지원됨 - 정상 실행
+05_functions_basic: ✅ 지원됨 - 정상 실행
+06_conditionals_basic: ✅ 지원됨 - 정상 실행
+07_conditional_expressions: ✅ 지원됨 - 정상 실행
+08_loops_basic: ✅ 지원됨 - 정상 실행
+09_arrays_basic: ✅ 지원됨 - 정상 실행
+10_dictionaries_basic: ✅ 지원됨 - 정상 실행
+11_arrays_advanced: ✅ 지원됨 - 정상 실행
+12_pattern_matching: ❌ 미지원 - 파서 미지원 구문
+13_user_input: ❌ 미지원 - 파서 미지원 구문
+14_functions_advanced: ✅ 지원됨 - 정상 실행
+15_traits_basic: ✅ 지원됨 - 정상 실행
+16_calculator_app: ❌ 미지원 - 파서 미지원 구문
+17_number_guessing_game: ❌ 미지원 - 파서 미지원 구문
+18_data_analysis: ❌ 미지원 - 파서 미지원 구문
+19_complex_collections: ✅ 지원됨 - 정상 실행
+20_advanced_programming: ❌ 미지원 - 파서 미지원 구문
+
+전체 호환성: 14/20 (70.0%)

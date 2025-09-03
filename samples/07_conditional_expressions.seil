@@ -1,0 +1,60 @@
+﻿// Seil 언어 - 조건부 표현식 예제
+
+print("=== 조건부 표현식 예제 ===")
+
+// 기본 조건부 표현식
+let number = 42
+let status = if number % 2 == 0 { "짝수" } else { "홀수" }
+print("숫자 " + number + "는 " + status + "입니다.")
+
+// 문자열 연결에서 조건부 표현식 사용
+let age = 25
+let message = "나이 " + age + "세는 " + if age >= 18 { "성인" } else { "미성년자" } + "입니다."
+print(message)
+
+// 중첩 조건부 표현식
+let temperature = 25
+let weather = "현재 온도는 " + temperature + "도이며, " + 
+              if temperature > 30 { "덥습니다" } 
+              else if temperature > 20 { "적당합니다" } 
+              else { "춥습니다" } + "."
+print(weather)
+
+// 여러 줄에 걸친 복잡한 조건부 표현식
+let username = "김철수"
+let userAge = 25
+let hasSubscription = true
+
+let detailedReport = "사용자 " + username + "님은 " +
+                    if userAge >= 65 { "노인" }
+                    else if userAge >= 18 { "성인" }
+                    else { "미성년자" } + "이며, " +
+                    if hasSubscription { "프리미엄 회원" }
+                    else { "일반 회원" } + "입니다."
+print(detailedReport)
+
+// 함수에서 조건부 표현식 사용
+func getStatusMessage(score: int) -> string {
+    return "점수 " + score + "는 " + 
+           if score >= 90 { "우수" }
+           else if score >= 70 { "보통" }
+           else { "미달" } + " 등급입니다."
+}
+
+print(getStatusMessage(95))
+print(getStatusMessage(75))
+print(getStatusMessage(55))
+
+// 복잡한 비즈니스 로직에서 조건부 표현식
+func analyzePerformance(sales: int, target: int) -> string {
+    let percentage = (sales * 100) / target
+    return "목표 달성률: " + percentage + "% - " +
+           if percentage >= 120 { "초과 달성! 보너스 지급 대상" }
+           else if percentage >= 100 { "목표 달성! 축하합니다" }
+           else if percentage >= 80 { "거의 달성! 조금만 더 노력하세요" }
+           else { "목표 미달. 개선이 필요합니다" }
+}
+
+print(analyzePerformance(1200, 1000))
+print(analyzePerformance(850, 1000))
+print(analyzePerformance(650, 1000))

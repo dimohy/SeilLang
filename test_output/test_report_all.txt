@@ -1,0 +1,305 @@
+﻿=== Seil 샘플 파일 EXE 컴파일 및 실행 테스트 보고서 ===
+테스트 유형: all
+테스트 실행 시간: 2025-09-03 09:58:48
+총 샘플 수: 20
+성공: 14
+실패: 6
+성공률: 70.0%
+
+=== 개별 결과 ===
+샘플: 01_hello_world
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 313 문자
+  C# 코드 크기: 17,406 문자
+  컴파일 시간: 0.2ms
+  빌드 시간: 1263.0ms
+  실행 시간: 1083.0ms
+  총 시간: 2346.8ms
+  출력 (처음 3줄): 안녕하세요, Seil 월드! | Hello, Seil! | 환영합니다!
+
+샘플: 02_basic_types
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 804 문자
+  C# 코드 크기: 18,247 문자
+  컴파일 시간: 0.3ms
+  빌드 시간: 1312.1ms
+  실행 시간: 1440.9ms
+  총 시간: 2754.3ms
+  출력 (처음 3줄): === 기본 타입 예제 === | 나이: 25 | 온도: -5
+
+샘플: 03_variables_assignment
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 771 문자
+  C# 코드 크기: 18,507 문자
+  컴파일 시간: 0.5ms
+  빌드 시간: 1319.4ms
+  실행 시간: 1266.1ms
+  총 시간: 2587.0ms
+  출력 (처음 3줄): === 변수 선언과 할당 예제 === | 초기 카운트: 10 | 변경된 카운트: 20
+
+샘플: 04_arithmetic_operations
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 1,012 문자
+  C# 코드 크기: 19,903 문자
+  컴파일 시간: 0.3ms
+  빌드 시간: 1271.3ms
+  실행 시간: 1101.8ms
+  총 시간: 2374.3ms
+  출력 (처음 3줄): === 산술 연산 예제 === | a = 15 | b = 4
+
+샘플: 05_functions_basic
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 1,233 문자
+  C# 코드 크기: 21,054 문자
+  컴파일 시간: 0.4ms
+  빌드 시간: 1249.5ms
+  실행 시간: 1089.4ms
+  총 시간: 2340.3ms
+  출력 (처음 3줄): === 기본 함수 예제 === | 안녕하세요! | 안녕하세요, 김철수님!
+
+샘플: 06_conditionals_basic
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 1,506 문자
+  C# 코드 크기: 21,408 문자
+  컴파일 시간: 0.4ms
+  빌드 시간: 1250.1ms
+  실행 시간: 1100.3ms
+  총 시간: 2351.7ms
+  출력 (처음 3줄): === 기본 조건문 예제 === | 성인입니다. | A 등급이 아닙니다.
+
+샘플: 07_conditional_expressions
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 1,823 문자
+  C# 코드 크기: 20,376 문자
+  컴파일 시간: 0.4ms
+  빌드 시간: 1246.6ms
+  실행 시간: 1105.5ms
+  총 시간: 2353.5ms
+  출력 (처음 3줄): === 조건부 표현식 예제 === | 숫자 42는 홀수입니다. | 나이 25세는 성인입니다.
+
+샘플: 08_loops_basic
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 1,243 문자
+  C# 코드 크기: 20,513 문자
+  컴파일 시간: 0.6ms
+  빌드 시간: 1273.1ms
+  실행 시간: 1112.9ms
+  총 시간: 2387.7ms
+  출력 (처음 3줄): === 기본 반복문 예제 === | 1부터 5까지: | 숫자: 1
+
+샘플: 09_arrays_basic
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 1,468 문자
+  C# 코드 크기: 20,758 문자
+  컴파일 시간: 0.5ms
+  빌드 시간: 1256.2ms
+  실행 시간: 1280.0ms
+  총 시간: 2537.6ms
+  출력 (처음 3줄): === 기본 배열 예제 === | 숫자 배열: [1, 2, 3, 4, 5] | 과일 배열: [사과, 바나나, 포도]
+
+샘플: 10_dictionaries_basic
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 2,032 문자
+  C# 코드 크기: 21,598 문자
+  컴파일 시간: 0.6ms
+  빌드 시간: 1247.4ms
+  실행 시간: 1254.7ms
+  총 시간: 2503.6ms
+  출력 (처음 3줄): === 기본 딕셔너리 예제 === | 사람 정보: {name: 김철수, age: 30, city: 서울} | 
+
+샘플: 11_arrays_advanced
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 2,686 문자
+  C# 코드 크기: 23,903 문자
+  컴파일 시간: 0.6ms
+  빌드 시간: 1244.9ms
+  실행 시간: 1094.7ms
+  총 시간: 2341.4ms
+  출력 (처음 3줄): === 고급 배열 예제 === | 원래 배열: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] | 
+
+샘플: 12_pattern_matching
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 2,887 문자
+  C# 코드 크기: 27,500 문자
+  컴파일 시간: 0.7ms
+  빌드 시간: 1246.6ms
+  실행 시간: 1135.9ms
+  총 시간: 2383.9ms
+  출력 (처음 3줄): === 패턴 매칭 예제 === | 요일 테스트: | 1 -> null
+
+샘플: 13_user_input
+  상태: ❌ 실패
+  exe 생성: ✅
+  Seil 코드 크기: 2,237 문자
+  C# 코드 크기: 21,086 문자
+  컴파일 시간: 0.8ms
+  빌드 시간: 1264.6ms
+  실행 시간: 30014.0ms
+  총 시간: 0.0ms
+  오류: dotnet run 실패: 명령이 30초 내에 완료되지 않아 종료되었습니다.
+dotnet run 실패: 명령이 60초 내에 완료되지 않아 종료되었습니다.
+
+샘플: 14_functions_advanced
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 4,003 문자
+  C# 코드 크기: 30,295 문자
+  컴파일 시간: 0.8ms
+  빌드 시간: 1281.0ms
+  실행 시간: 1168.6ms
+  총 시간: 2474.9ms
+  출력 (처음 3줄): === 고급 함수 예제 === | 재귀 팩토리얼: | 1! = 1
+
+샘플: 15_traits_basic
+  상태: ❌ 실패
+  exe 생성: ❌
+  Seil 코드 크기: 3,273 문자
+  C# 코드 크기: 18,622 문자
+  컴파일 시간: 0.6ms
+  빌드 시간: 1193.4ms
+  실행 시간: 0.0ms
+  총 시간: 0.0ms
+  오류: dotnet build 실패:   복원할 프로젝트를 확인하는 중...
+  W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj을(를) 57밀리초 동안 복원했습니다.
+C:\Program Files\dotnet\sdk\10.0.100-preview.7.25380.108\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(345,5): message NETSDK1057: .NET의 미리 보기 버전을 사용하고 있습니다. 참조: https://aka.ms/dotnet-support-policy [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(35,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(36,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(37,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(43,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(44,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(45,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(53,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(54,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(55,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(63,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(64,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(65,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+
+빌드하지 못했습니다.
+
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(35,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(36,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(37,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(43,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(44,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(45,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(53,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(54,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(55,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(63,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(64,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+W:\MyWorks\SeilLang\test_output\15_traits_basic\Program.cs(65,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\15_traits_basic\15_traits_basic.csproj]
+    경고 0개
+    오류 12개
+
+경과 시간: 00:00:00.85
+
+
+샘플: 16_calculator_app
+  상태: ❌ 실패
+  exe 생성: ✅
+  Seil 코드 크기: 3,843 문자
+  C# 코드 크기: 24,275 문자
+  컴파일 시간: 0.7ms
+  빌드 시간: 1385.1ms
+  실행 시간: 30011.5ms
+  총 시간: 0.0ms
+  오류: dotnet run 실패: 명령이 30초 내에 완료되지 않아 종료되었습니다.
+dotnet run 실패: 명령이 60초 내에 완료되지 않아 종료되었습니다.
+
+샘플: 17_number_guessing_game
+  상태: ❌ 실패
+  exe 생성: ✅
+  Seil 코드 크기: 4,365 문자
+  C# 코드 크기: 26,187 문자
+  컴파일 시간: 1.0ms
+  빌드 시간: 1271.7ms
+  실행 시간: 30012.8ms
+  총 시간: 0.0ms
+  오류: dotnet run 실패: 명령이 30초 내에 완료되지 않아 종료되었습니다.
+dotnet run 실패: 명령이 60초 내에 완료되지 않아 종료되었습니다.
+
+샘플: 18_data_analysis
+  상태: ❌ 실패
+  exe 생성: ✅
+  Seil 코드 크기: 5,976 문자
+  C# 코드 크기: 34,999 문자
+  컴파일 시간: 1.0ms
+  빌드 시간: 1269.9ms
+  실행 시간: 1113.6ms
+  총 시간: 0.0ms
+  오류: dotnet run 실패: === 데이터 분석 예제 ===
+=== 과목별 성적 분석 ===
+
+수학 성적 분석:
+오류: Attempted to divide by zero.
+
+
+샘플: 19_complex_collections
+  상태: ✅ 성공
+  exe 생성: ✅
+  Seil 코드 크기: 6,361 문자
+  C# 코드 크기: 34,167 문자
+  컴파일 시간: 1.0ms
+  빌드 시간: 1276.0ms
+  실행 시간: 1239.8ms
+  총 시간: 2518.1ms
+  출력 (처음 3줄): === 복합 컬렉션 활용 예제 === | 다중 타입 배열: | 제목: 사용자 정보
+
+샘플: 20_advanced_programming
+  상태: ❌ 실패
+  exe 생성: ❌
+  Seil 코드 크기: 10,852 문자
+  C# 코드 크기: 28,694 문자
+  컴파일 시간: 1.7ms
+  빌드 시간: 1212.6ms
+  실행 시간: 0.0ms
+  총 시간: 0.0ms
+  오류: dotnet build 실패:   복원할 프로젝트를 확인하는 중...
+  W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj을(를) 57밀리초 동안 복원했습니다.
+C:\Program Files\dotnet\sdk\10.0.100-preview.7.25380.108\Sdks\Microsoft.NET.Sdk\targets\Microsoft.NET.RuntimeIdentifierInference.targets(345,5): message NETSDK1057: .NET의 미리 보기 버전을 사용하고 있습니다. 참조: https://aka.ms/dotnet-support-policy [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(35,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(36,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(37,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(38,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(39,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(122,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(170,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(171,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(172,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(173,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(174,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(175,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+
+빌드하지 못했습니다.
+
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(35,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(36,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(37,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(38,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(39,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(122,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(170,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(171,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(172,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(173,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(174,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+W:\MyWorks\SeilLang\test_output\20_advanced_programming\Program.cs(175,9): error CS0201: 대입, 호출, 증가, 감소 및 새 개체 식만 문으로 사용할 수 있습니다. [W:\MyWorks\SeilLang\test_output\20_advanced_programming\20_advanced_programming.csproj]
+    경고 0개
+    오류 12개
+
+경과 시간: 00:00:00.88
+
+

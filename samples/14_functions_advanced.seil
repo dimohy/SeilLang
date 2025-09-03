@@ -1,0 +1,180 @@
+﻿// Seil 언어 - 고급 함수 예제
+
+print("=== 고급 함수 예제 ===")
+
+// 재귀 함수
+func factorial(n: int) -> int {
+    if n <= 1 {
+        return 1
+    } else {
+        return n * factorial(n - 1)
+    }
+}
+
+print("재귀 팩토리얼:")
+for i in range(1, 6) {
+    print(i + "! = " + factorial(i))
+}
+
+// 피보나치 수열 (재귀)
+func fibonacci(n: int) -> int {
+    if n <= 1 {
+        return n
+    } else {
+        return fibonacci(n - 1) + fibonacci(n - 2)
+    }
+}
+
+print("\n재귀 피보나치:")
+for i in range(0, 10) {
+    print("fib(" + i + ") = " + fibonacci(i))
+}
+
+// 배열을 매개변수로 받는 함수
+func arraySum(numbers: array) -> int {
+    let total = 0
+    for num in numbers {
+        total = total + num
+    }
+    return total
+}
+
+func arrayMax(numbers: array) -> int {
+    let max = numbers[0]
+    for num in numbers {
+        if num > max {
+            max = num
+        }
+    }
+    return max
+}
+
+func arrayMin(numbers: array) -> int {
+    let min = numbers[0]
+    for num in numbers {
+        if num < min {
+            min = num
+        }
+    }
+    return min
+}
+
+let testNumbers = [5, 2, 8, 1, 9, 3]
+print("\n배열 함수 테스트:")
+print("배열: " + testNumbers)
+print("합계: " + arraySum(testNumbers))
+print("최댓값: " + arrayMax(testNumbers))
+print("최솟값: " + arrayMin(testNumbers))
+
+// 배열을 반환하는 함수
+func createRange(start: int, end: int) -> array {
+    let result = array()
+    for i in range(start, end) {
+        push(result, i)
+    }
+    return result
+}
+
+func filterPositive(numbers: array) -> array {
+    let result = array()
+    for num in numbers {
+        if num > 0 {
+            push(result, num)
+        }
+    }
+    return result
+}
+
+print("\n배열 생성 및 필터링:")
+let rangeArray = createRange(1, 6)
+print("범위 배열: " + rangeArray)
+
+let mixedNumbers = [-3, 5, -1, 8, 0, -7, 2]
+let positiveNumbers = filterPositive(mixedNumbers)
+print("원래 배열: " + mixedNumbers)
+print("양수만: " + positiveNumbers)
+
+// 딕셔너리를 매개변수로 받는 함수
+func printPersonInfo(person: dict) -> void {
+    print("=== 개인 정보 ===")
+    for pair in person {
+        print(pair[0] + ": " + pair[1])
+    }
+}
+
+func calculateAge(person: dict, currentYear: int) -> int {
+    let birthYear = person["birthYear"]
+    return currentYear - birthYear
+}
+
+let person = {
+    "name": "김철수",
+    "birthYear": 1990,
+    "city": "서울",
+    "job": "개발자"
+}
+
+printPersonInfo(person)
+let age = calculateAge(person, 2024)
+print("계산된 나이: " + age + "세")
+
+// 고차 함수 (함수를 매개변수로 받는 개념)
+func applyOperation(numbers: array, operation: string) -> array {
+    let result = array()
+    for num in numbers {
+        match operation {
+            "double" -> push(result, num * 2)
+            "square" -> push(result, num * num)
+            "increment" -> push(result, num + 1)
+            _ -> push(result, num)
+        }
+    }
+    return result
+}
+
+let baseNumbers = [1, 2, 3, 4, 5]
+print("\n고차 함수 예제:")
+print("원래 배열: " + baseNumbers)
+print("두 배: " + applyOperation(baseNumbers, "double"))
+print("제곱: " + applyOperation(baseNumbers, "square"))
+print("1 증가: " + applyOperation(baseNumbers, "increment"))
+
+// 조건부 함수
+func processGrades(scores: array) -> dict {
+    let result = {
+        "total": 0,
+        "average": 0,
+        "passed": 0,
+        "failed": 0
+    }
+    
+    let total = 0
+    let passed = 0
+    let failed = 0
+    
+    for score in scores {
+        total = total + score
+        if score >= 60 {
+            passed = passed + 1
+        } else {
+            failed = failed + 1
+        }
+    }
+    
+    result["total"] = total
+    result["average"] = total / len(scores)
+    result["passed"] = passed
+    result["failed"] = failed
+    
+    return result
+}
+
+let classScores = [85, 92, 58, 76, 95, 43, 88, 67]
+let gradeReport = processGrades(classScores)
+
+print("\n성적 분석:")
+print("점수들: " + classScores)
+print("총점: " + gradeReport["total"])
+print("평균: " + gradeReport["average"])
+print("합격자: " + gradeReport["passed"] + "명")
+print("불합격자: " + gradeReport["failed"] + "명")

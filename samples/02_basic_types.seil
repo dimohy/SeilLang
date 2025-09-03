@@ -1,0 +1,38 @@
+﻿// Seil 언어 - 기본 타입 예제
+
+print("=== 기본 타입 예제 ===")
+
+// 정수 타입
+let age: int = 25
+let temperature: int = -5
+print("나이: " + age)
+print("온도: " + temperature)
+
+// 실수 타입
+let height: float = 175.5
+let weight: float = 68.3
+print("키: " + height + "cm")
+print("몸무게: " + weight + "kg")
+
+// 문자열 타입
+let name: string = "김철수"
+let city: string = "서울"
+print("이름: " + name)
+print("도시: " + city)
+
+// 불린 타입
+let isStudent: bool = true
+let hasJob: bool = false
+print("학생 여부: " + isStudent)
+print("직업 유무: " + hasJob)
+
+// 타입 추론
+let autoAge = 30        // int로 추론
+let autoName = "홍길동"  // string으로 추론
+let autoScore = 95.5    // float으로 추론
+let autoActive = true   // bool으로 추론
+
+print("추론된 나이: " + autoAge)
+print("추론된 이름: " + autoName)
+print("추론된 점수: " + autoScore)
+print("추론된 활성화: " + autoActive)

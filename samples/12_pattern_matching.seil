@@ -1,0 +1,130 @@
+﻿// Seil 언어 - 패턴 매칭 예제
+
+print("=== 패턴 매칭 예제 ===")
+
+// 기본 패턴 매칭
+func getDayName(day: int) -> string {
+    match day {
+        1 -> "월요일"
+        2 -> "화요일"
+        3 -> "수요일"
+        4 -> "목요일"
+        5 -> "금요일"
+        6 -> "토요일"
+        7 -> "일요일"
+        _ -> "잘못된 요일"
+    }
+}
+
+print("요일 테스트:")
+for i in range(1, 9) {
+    print(i + " -> " + getDayName(i))
+}
+
+// 범위 패턴 매칭
+func getGrade(score: int) -> string {
+    match score {
+        90..101 -> "A"
+        80..90 -> "B"
+        70..80 -> "C"
+        60..70 -> "D"
+        _ -> "F"
+    }
+}
+
+print("\n성적 등급:")
+let scores = [95, 85, 75, 65, 55]
+for score in scores {
+    print(score + "점 -> " + getGrade(score) + " 등급")
+}
+
+// 온도 분류
+func classifyTemperature(temp: int) -> string {
+    match temp {
+        -50..0 -> "빙점 이하"
+        0..10 -> "추움"
+        10..20 -> "서늘함"
+        20..30 -> "적당함"
+        30..40 -> "더움"
+        _ -> "극한 온도"
+    }
+}
+
+print("\n온도 분류:")
+let temperatures = [-10, 5, 15, 25, 35, 50]
+for temp in temperatures {
+    print(temp + "도 -> " + classifyTemperature(temp))
+}
+
+// 나이 그룹 분류
+func getAgeGroup(age: int) -> string {
+    match age {
+        0..13 -> "어린이"
+        13..20 -> "청소년"
+        20..65 -> "성인"
+        65..120 -> "노인"
+        _ -> "유효하지 않음"
+    }
+}
+
+print("\n나이 그룹:")
+let ages = [8, 16, 25, 45, 70, 150]
+for age in ages {
+    print(age + "세 -> " + getAgeGroup(age))
+}
+
+// 시간대 분류
+func getTimeOfDay(hour: int) -> string {
+    match hour {
+        6..12 -> "오전"
+        12..18 -> "오후"
+        18..22 -> "저녁"
+        22..24 -> "밤"
+        0..6 -> "새벽"
+        _ -> "잘못된 시간"
+    }
+}
+
+print("\n시간대:")
+let hours = [3, 9, 15, 19, 23]
+for hour in hours {
+    print(hour + "시 -> " + getTimeOfDay(hour))
+}
+
+// 복잡한 패턴 매칭 (점수 기반 메시지)
+func getScoreMessage(score: int) -> string {
+    match score {
+        95..101 -> "완벽합니다! 최고의 성과입니다."
+        90..95 -> "훌륭합니다! 거의 완벽해요."
+        80..90 -> "잘했습니다! 좋은 성과입니다."
+        70..80 -> "괜찮습니다. 조금만 더 노력하면 됩니다."
+        60..70 -> "아쉽습니다. 더 공부가 필요해요."
+        50..60 -> "부족합니다. 많은 노력이 필요합니다."
+        _ -> "재시험이 필요합니다."
+    }
+}
+
+print("\n점수별 메시지:")
+let testScores = [98, 87, 76, 65, 55, 45]
+for score in testScores {
+    print(score + "점: " + getScoreMessage(score))
+}
+
+// 패턴 매칭을 활용한 계산기
+func calculate(operation: string, a: int, b: int) -> string {
+    match operation {
+        "add" -> a + " + " + b + " = " + (a + b)
+        "sub" -> a + " - " + b + " = " + (a - b)
+        "mul" -> a + " * " + b + " = " + (a * b)
+        "div" -> if b != 0 { a + " / " + b + " = " + (a / b) } else { "0으로 나눌 수 없습니다" }
+        _ -> "지원하지 않는 연산입니다"
+    }
+}
+
+print("\n계산기:")
+print(calculate("add", 10, 5))
+print(calculate("sub", 10, 5))
+print(calculate("mul", 10, 5))
+print(calculate("div", 10, 5))
+print(calculate("div", 10, 0))
+print(calculate("mod", 10, 5))

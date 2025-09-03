@@ -1,0 +1,90 @@
+﻿// Seil 언어 - 기본 조건문 예제
+
+print("=== 기본 조건문 예제 ===")
+
+// 기본 if 문
+let age = 20
+
+if age >= 18 {
+    print("성인입니다.")
+}
+
+// if-else 문
+let score = 85
+
+if score >= 90 {
+    print("A 등급입니다.")
+} else {
+    print("A 등급이 아닙니다.")
+}
+
+// if-else if-else 문
+let temperature = 25
+
+if temperature > 30 {
+    print("더운 날씨입니다.")
+} else if temperature > 20 {
+    print("따뜻한 날씨입니다.")
+} else if temperature > 10 {
+    print("서늘한 날씨입니다.")
+} else {
+    print("추운 날씨입니다.")
+}
+
+// 논리 연산자 사용
+let hasLicense = true
+let driverAge = 25
+
+if driverAge >= 18 and hasLicense {
+    print("운전할 수 있습니다.")
+} else {
+    print("운전할 수 없습니다.")
+}
+
+// or 연산자 사용
+let isWeekend = true
+let isHoliday = false
+
+if isWeekend or isHoliday {
+    print("휴일입니다.")
+} else {
+    print("평일입니다.")
+}
+
+// 부정 연산자 사용
+let isRaining = false
+
+if not isRaining {
+    print("비가 오지 않습니다.")
+} else {
+    print("비가 옵니다.")
+}
+
+// 복합 조건
+let studentAge = 16
+let hasParentConsent = true
+
+if studentAge >= 18 or (studentAge >= 16 and hasParentConsent) {
+    print("활동에 참여할 수 있습니다.")
+} else {
+    print("활동에 참여할 수 없습니다.")
+}
+
+// 함수와 조건문
+func getGrade(score: int) -> string {
+    if score >= 90 {
+        return "A"
+    } else if score >= 80 {
+        return "B"
+    } else if score >= 70 {
+        return "C"
+    } else if score >= 60 {
+        return "D"
+    } else {
+        return "F"
+    }
+}
+
+print("85점의 등급: " + getGrade(85))
+print("95점의 등급: " + getGrade(95))
+print("55점의 등급: " + getGrade(55))

@@ -1,0 +1,150 @@
+﻿// Seil 언어 - 기본 Trait 시스템 예제
+
+print("=== 기본 Trait 시스템 예제 ===")
+
+// 기본 Trait 정의
+trait Display {
+    func display() -> string;
+}
+
+// 구조체 정의와 Trait 구현
+struct User implements Display {
+    let name: string;
+    let age: int;
+    
+    func display() -> string {
+        return "사용자: " + name + " (" + age + "세)"
+    }
+}
+
+struct Product implements Display {
+    let name: string;
+    let price: int;
+    
+    func display() -> string {
+        return "상품: " + name + " - " + price + "원"
+    }
+}
+
+// Trait 사용
+let user = User("김철수", 30)
+let product = Product("노트북", 1500000)
+
+print("Display Trait 사용:")
+print(user.display())
+print(product.display())
+
+// 여러 메서드를 가진 Trait
+trait Calculator {
+    func add(a: int, b: int) -> int;
+    func multiply(a: int, b: int) -> int;
+}
+
+struct BasicCalculator implements Calculator {
+    func add(a: int, b: int) -> int {
+        return a + b
+    }
+    
+    func multiply(a: int, b: int) -> int {
+        return a * b
+    }
+}
+
+struct AdvancedCalculator implements Calculator {
+    func add(a: int, b: int) -> int {
+        print("고급 계산기로 덧셈 수행")
+        return a + b
+    }
+    
+    func multiply(a: int, b: int) -> int {
+        print("고급 계산기로 곱셈 수행")
+        return a * b
+    }
+}
+
+print("\nCalculator Trait 사용:")
+let basicCalc = BasicCalculator()
+let advCalc = AdvancedCalculator()
+
+print("기본 계산기: 5 + 3 = " + basicCalc.add(5, 3))
+print("기본 계산기: 5 * 3 = " + basicCalc.multiply(5, 3))
+
+print("고급 계산기: 7 + 4 = " + advCalc.add(7, 4))
+print("고급 계산기: 7 * 4 = " + advCalc.multiply(7, 4))
+
+// 정보를 가진 Trait
+trait Drawable {
+    func draw() -> string;
+    func getArea() -> float;
+}
+
+struct Circle implements Drawable {
+    let radius: float;
+    
+    func draw() -> string {
+        return "원을 그립니다 (반지름: " + radius + ")"
+    }
+    
+    func getArea() -> float {
+        return 3.14159 * radius * radius
+    }
+}
+
+struct Rectangle implements Drawable {
+    let width: float;
+    let height: float;
+    
+    func draw() -> string {
+        return "사각형을 그립니다 (" + width + " x " + height + ")"
+    }
+    
+    func getArea() -> float {
+        return width * height
+    }
+}
+
+print("\nDrawable Trait 사용:")
+let circle = Circle(5.0)
+let rectangle = Rectangle(4.0, 6.0)
+
+print(circle.draw())
+print("원의 넓이: " + circle.getArea())
+
+print(rectangle.draw())
+print("사각형의 넓이: " + rectangle.getArea())
+
+// 여러 필드를 가진 구조체
+trait Printable {
+    func toString() -> string;
+}
+
+struct Book implements Printable {
+    let title: string;
+    let author: string;
+    let pages: int;
+    let price: int;
+    
+    func toString() -> string {
+        return "책 제목: " + title + ", 저자: " + author + 
+               ", 페이지: " + pages + ", 가격: " + price + "원"
+    }
+}
+
+struct Movie implements Printable {
+    let title: string;
+    let director: string;
+    let duration: int;
+    let rating: float;
+    
+    func toString() -> string {
+        return "영화 제목: " + title + ", 감독: " + director + 
+               ", 상영시간: " + duration + "분, 평점: " + rating
+    }
+}
+
+print("\nPrintable Trait 사용:")
+let book = Book("Seil 프로그래밍", "김개발", 350, 25000)
+let movie = Movie("프로그래밍의 세계", "이감독", 120, 8.5)
+
+print(book.toString())
+print(movie.toString())
